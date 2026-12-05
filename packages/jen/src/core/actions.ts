@@ -80,7 +80,7 @@ export async function executeAction<T>(
   } catch (error) {
     return {
       success: false,
-      error: error instanceof Error ? error.message : String(error)
+      error: 'Action execution failed'
     };
   }
 }

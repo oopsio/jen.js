@@ -30,8 +30,11 @@ export class ActionsMiddleware {
         }
 
         const result = await executeAction(id, args || []);
+        const responseBody = result.success
+          ? result
+          : { success: false, error: 'Action execution failed' };
         
-        context.res = new Response(JSON.stringify(result), {
+        context.res = new Response(JSON.stringify(responseBody), {
           status: result.success ? 200 : 500,
           headers: { 'Content-Type': 'application/json' }
         });
@@ -39,7 +42,7 @@ export class ActionsMiddleware {
       } catch (error) {
         context.res = new Response(JSON.stringify({ 
           success: false, 
-          error: error instanceof Error ? error.message : String(error) 
+          error: 'Internal server error'
         }), {
           status: 500,
           headers: { 'Content-Type': 'application/json' }
